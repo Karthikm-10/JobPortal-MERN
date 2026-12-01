@@ -11,6 +11,7 @@ import RecruiterDashboard from "./pages/RecruiterDashboard";
 import PostJob from "./pages/PostJob";
 import Applicants from "./pages/Applicants";
 import CandidateProfile from "./pages/CandidateProfile";
+import ResetPassword from "./pages/ResetPassword";
 
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -72,7 +73,12 @@ function App() {
             </ProtectedRoute>
           }
         />
-        
+
+        <Route
+          path="/reset-password/:token"
+          element={<ResetPassword />}
+        />
+
       </Routes>
     </AuthProvider>
   );

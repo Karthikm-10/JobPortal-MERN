@@ -1,10 +1,12 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
 require("dotenv").config();
 const authRoutes = require("./routes/authRoutes");
 const jobRoutes = require("./routes/jobRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
 const candidateProfileRoutes = require("./routes/candidateProfileRoutes");
+const passwordResetRoutes = require("./routes/passwordResetRoutes");
 
 const connectDB = require("./config/db");
 
@@ -14,10 +16,20 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors());
-app.use(express.json());
-// Auth routes
+app.use(helmet());
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
+app.use(express.json({ limit: "1mb" }));// Auth routes
 app.use("/api/auth", authRoutes);
+app.use("/api/auth", passwordResetRoutes);
 
 // Job routes
 app.use("/api/jobs", jobRoutes);
@@ -39,10 +51,21 @@ app.use((req, res) => {
 
 // Centralized error handler
 app.use((err, req, res, next) => {
+  // Log the full error for backend debugging
   console.error("Server Error:", err);
 
-  res.status(err.status || err.statusCode || 500).json({
-    message: err.message || "Internal server error",
+  const statusCode = err.status || err.statusCode || 500;
+
+  // Expose safe messages for client errors, but hide
+  // internal details for unexpected server errors
+  const message =
+    statusCode >= 500
+      ? "Internal server error"
+      : err.message || "Something went wrong";
+
+  res.status(statusCode).json({
+    success: false,
+    message,
   });
 });
 

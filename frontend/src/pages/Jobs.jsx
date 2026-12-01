@@ -2,9 +2,14 @@
 import { useState, useEffect } from "react";
 import JobCard from "../components/JobCard";
 import { api } from "../services/api";
+import { useAuth } from "../context/AuthContext";
 import "./Jobs.css";
 
 function Jobs() {
+  const { isAuthenticated, user } = useAuth();
+
+  const isRecruiter =
+    isAuthenticated && user?.role === "recruiter";
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -45,9 +50,17 @@ function Jobs() {
   }, []);
 
   const locations = [
-    "All",
-    ...new Set(jobs.map((job) => job.location).filter(Boolean)),
-  ];
+  ...new Set(
+    jobs
+      .filter((job) => job.location)
+      .map((job) =>
+        job.location
+          .trim()
+          .toLowerCase()
+          .replace(/\b\w/g, (char) => char.toUpperCase())
+      )
+  ),
+];
 
   const filteredJobs = jobs.filter((job) => {
     const searchTerm = search.toLowerCase();
@@ -76,15 +89,28 @@ function Jobs() {
       {/* Page Header */}
       <section className="jobs-hero">
         <div className="jobs-hero-container">
-          <span className="jobs-eyebrow">CAREER OPPORTUNITIES</span>
+          <span className="jobs-eyebrow">
+            {isRecruiter
+              ? "JOB LISTINGS"
+              : "CAREER OPPORTUNITIES"}
+          </span>
 
           <h1>
-            Find your next <span>opportunity</span>
+            {isRecruiter ? (
+              <>
+                Explore <span>job listings</span>
+              </>
+            ) : (
+              <>
+                Find your next <span>opportunity</span>
+              </>
+            )}
           </h1>
 
           <p>
-            Explore exciting opportunities and find the role that matches
-            your skills, experience, and career goals.
+            {isRecruiter
+              ? "Explore available job listings and review opportunities across different roles and locations."
+              : "Explore exciting opportunities and find the role that matches your skills, experience, and career goals."}
           </p>
         </div>
       </section>

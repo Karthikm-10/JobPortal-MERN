@@ -368,12 +368,15 @@ function JobDetails() {
             </div>
 
             <div className="job-details-help-card">
-              <h3>Looking for more opportunities?</h3>
-              <p>Explore other jobs that match your skills.</p>
+              {user?.role !== "recruiter" && (
+                <div className="your-existing-sidebar-card-class">
+                  <h3>Looking for more opportunities?</h3>
+                  <p>Explore other jobs that match your skills.</p>
 
-              <Link to="/jobs" className="explore-jobs-link">
-                Explore Jobs →
-              </Link>
+                  <Link to="/jobs" className="explore-jobs-link">
+                    Explore Jobs →
+                  </Link>  </div>
+              )}
             </div>
           </aside>
         </div>

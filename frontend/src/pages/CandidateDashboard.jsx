@@ -2,15 +2,18 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 
 function CandidateDashboard() {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [applications, setApplications] = useState([]);
   const [recommendedJobs, setRecommendedJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [candidateProfile, setCandidateProfile] = useState(null);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -33,7 +36,10 @@ function CandidateDashboard() {
           : jobsResponse.jobs || jobsResponse.data || [];
 
         setRecommendedJobs(jobs.slice(0, 3));
-      } catch (err) {
+
+      }
+
+      catch (err) {
         setError(err.message || "Failed to load dashboard data");
       } finally {
         setLoading(false);
@@ -41,6 +47,14 @@ function CandidateDashboard() {
     };
 
     fetchDashboardData();
+
+    api.get("/candidate-profile")
+      .then((response) => {
+        setCandidateProfile(response.profile || response);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch candidate profile:", error);
+      });
   }, []);
 
   // Dynamic statistics
@@ -73,7 +87,23 @@ function CandidateDashboard() {
       year: "numeric",
     });
   };
+  const profileFields = [
+    user?.name,
+    candidateProfile?.phone,
+    candidateProfile?.location,
+    candidateProfile?.skills?.length > 0,
+    candidateProfile?.education,
+    candidateProfile?.experience,
+    candidateProfile?.resume,
+  ];
 
+  const completedFields = profileFields.filter((field) =>
+    typeof field === "boolean" ? field : Boolean(field?.toString().trim())
+  ).length;
+
+  const profileCompletion = Math.round(
+    (completedFields / profileFields.length) * 100
+  );
   return (
     <div className="dashboard-page">
       <div className="container dashboard-container">
@@ -117,19 +147,19 @@ function CandidateDashboard() {
           <div className="profile-progress-area">
             <div className="profile-progress-label">
               <span>Profile completion</span>
-              <strong>65%</strong>
+              <strong>{profileCompletion}%</strong>
             </div>
 
             <div className="profile-progress-track">
-              <div className="profile-progress-fill"></div>
+              <div
+                className="profile-progress-fill"
+                style={{ width: `${profileCompletion}%` }}
+              ></div>
             </div>
           </div>
-
           <button
             className="profile-completion-btn"
-            onClick={() =>
-              alert("Profile editing will be added later.")
-            }
+            onClick={() => navigate("/candidate-profile")}
           >
             Complete Profile
           </button>

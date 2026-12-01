@@ -141,14 +141,9 @@ function RecruiterDashboard() {
             </div>
           </div>
 
-          <button
-            className="recruiter-edit-company-btn"
-            onClick={() =>
-              alert("Company profile editing will be added later.")
-            }
-          >
-            Edit Company Profile
-          </button>
+          <div className="recruiter-company-note">
+            Company details are displayed from your job listings.
+          </div>
         </section>
 
         {/* Statistics */}

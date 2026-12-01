@@ -13,6 +13,11 @@ const {
     authorizeRoles,
 } = require("../middleware/authMiddleware");
 
+const {
+  validateRequest,
+  jobValidation,
+} = require("../middleware/validationMiddleware");
+
 // Get all active jobs (public)
 router.get("/", getJobs);
 
@@ -27,6 +32,12 @@ router.get(
 router.get("/:id", getJobById);
 
 // Create job (recruiter only)
-router.post("/", protect, authorizeRoles("recruiter"), createJob);
-
+router.post(
+  "/",
+  protect,
+  authorizeRoles("recruiter"),
+  jobValidation,
+  validateRequest,
+  createJob
+);
 module.exports = router;

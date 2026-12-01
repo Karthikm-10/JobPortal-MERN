@@ -1,5 +1,9 @@
 const express = require("express");
 const router = express.Router();
+const {
+  validateRequest,
+  applicationValidation,
+} = require("../middleware/validationMiddleware");
 
 const {
   applyForJob,
@@ -55,6 +59,8 @@ router.post(
   "/:jobId",
   protect,
   authorizeRoles("candidate"),
+  applicationValidation,
+  validateRequest,
   applyForJob
 );
 
