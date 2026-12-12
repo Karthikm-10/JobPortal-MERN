@@ -3,6 +3,30 @@
 
 A full-stack job portal application built using the MERN stack. The platform connects candidates with recruiters and supports job posting, job searching, applications, resume management, and application tracking.
 
+## 🌐 Live Demo
+
+**JobPortal is deployed and accessible online!**
+
+- **Live Website:** https://jobportal-frontend-qulr.onrender.com
+- **Backend API:** https://jobportal-mern-ejkp.onrender.com
+- **GitHub Repository:** https://github.com/Karthikm-10/JobPortal-MERN
+
+Explore the application as a Candidate or Recruiter to experience the job search, job posting, and application management workflows.
+
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+![JobPortal Home Page](screenshots/home.png)
+
+### 💼 Jobs Listing
+![Jobs Listing](screenshots/jobs.png)
+
+### 👤 Candidate Dashboard
+![Candidate Dashboard](screenshots/candidate-dashboard.png)
+
+### 🏢 Recruiter Dashboard
+![Recruiter Dashboard](screenshots/recruiter-dashboard.png)
+
 ## Features
 
 ### Authentication & Security
