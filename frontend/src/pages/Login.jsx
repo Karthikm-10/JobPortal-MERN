@@ -163,13 +163,9 @@ function Login() {
                   <span>Remember me</span>
                 </label>
 
-                <button
-                  type="button"
-                  className="auth-forgot"
-                  onClick={() => alert("Password reset will be added later.")}
-                >
+                <Link to="/forgot-password" className="auth-forgot">
                   Forgot password?
-                </button>
+                </Link>
               </div>
 
               <button
